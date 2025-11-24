@@ -8,7 +8,7 @@ import ServicesTab from "../components/tabs/service-tab"
 import SubletTab from "../components/tabs/sublet-tab"
 import TotalsTab from "../components/tabs/total-tab"
 
-export default function Service() {
+export default function Services() {
   const [activeTab, setActiveTab] = useState<string | null>("services")
 
   return (

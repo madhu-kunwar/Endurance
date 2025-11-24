@@ -11,7 +11,9 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({ service }: ServiceCardProps) {
-  const { toggleService } = useServices()
+  const { toggleService, services } = useServices()
+
+  const children = services.filter((s) => s.parentId === service.id)
 
   return (
     <motion.div layout className="border border-gray-200 rounded-lg overflow-hidden bg-white">
@@ -51,6 +53,14 @@ export default function ServiceCard({ service }: ServiceCardProps) {
             className="border-t border-gray-200"
           >
             <div className="px-6 py-4 bg-gray-50 space-y-6">
+              {/* Render child services if any */}
+              {children && children.length > 0 && (
+                <div className="space-y-3 pl-6 border-l border-gray-200">
+                  {children.map((child) => (
+                    <ServiceCard key={child.id} service={child} />
+                  ))}
+                </div>
+              )}
               {/* Parts Section */}
               {service.parts && service.parts.length > 0 && (
                 <div>

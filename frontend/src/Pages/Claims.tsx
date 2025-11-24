@@ -4,7 +4,8 @@ import ClaimHeader from '../components/claimheader/ClaimHeader';
 import ClaimTab from '../components/ClaimTab/ClaimTab';
 import { useState } from 'react';
 import SubmitPaymentDrawer from '../components/SubmitPayment/SubmitPaymentDrawer';
-import Service from './Service';
+import Service from './Services';
+import Totals from './Totals';
 
 const Claims = () => {
   const [opened, setOpened] = useState(false);
@@ -16,6 +17,7 @@ const Claims = () => {
         <Box mt="xl">
           <ClaimTab />
           <Service />
+          <Totals />
         </Box>
       </Container>
       <SubmitPaymentDrawer opened={opened} onClose={() => setOpened(false)} claimId="2467802" />
