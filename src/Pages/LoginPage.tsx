@@ -1,10 +1,9 @@
-import React from 'react';
+import { toast } from 'react-toastify';
 import { Box, Button, Container, PasswordInput, TextInput, Title, Paper } from '@mantine/core';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useAuth } from '../context/AuthProvider';
-import { toast } from 'react-toastify';
 
 const schema = z.object({
   email: z.string().email(),

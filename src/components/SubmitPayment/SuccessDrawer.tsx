@@ -1,5 +1,5 @@
 import React from 'react';
-import { Drawer, Box, Title, Text, Button, Stack, Group, Divider } from '@mantine/core';
+import { Drawer, Box, Title, Text, Button, Stack, Divider } from '@mantine/core';
 
 interface Props {
   opened: boolean;

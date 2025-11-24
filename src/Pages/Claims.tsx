@@ -9,7 +9,7 @@ const Claims = () => {
   const [opened, setOpened] = useState(false);
   return (
     <Box style={{ minHeight: '100vh', backgroundColor: '#f8f9fa' }}>
-      <Header />
+      {/* <Header /> */}
       <Container size="xl" py="xl">
         <ClaimHeader onOpenSubmit={() => setOpened(true)} />
         <Box mt="xl">
