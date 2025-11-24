@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Claim {
+  id        String    @id @map("_id") @default(auto()) @db.ObjectId
+  title     String
+  status    String
+  total     Float?
+  services  Service[] @relation("ClaimServices")
+  notes     Note[]    @relation("ClaimNotes")
+  files     File[]    @relation("ClaimFiles")
+  createdAt DateTime  @default(now())
+}
+
+model Service {
+  id        String  @id @map("_id") @default(auto()) @db.ObjectId
+  description String
+  amount    Float
+  claim     Claim?  @relation(fields: [claimId], references: [id], name: "ClaimServices")
+  claimId   String? @db.ObjectId
+}
+
+model Note {
+  id        String   @id @map("_id") @default(auto()) @db.ObjectId
+  text      String
+  createdAt DateTime @default(now())
+  claim     Claim?   @relation(fields: [claimId], references: [id], name: "ClaimNotes")
+  claimId   String?  @db.ObjectId
+}
+
+model File {
+  id        String   @id @map("_id") @default(auto()) @db.ObjectId
+  filename  String
+  url       String
+  createdAt DateTime @default(now())
+  claim     Claim?   @relation(fields: [claimId], references: [id], name: "ClaimFiles")
+  claimId   String?  @db.ObjectId
+}
+
+model User {
+  id       String @id @map("_id") @default(auto()) @db.ObjectId
+  email    String @unique
+  name     String?
+  password String
+}

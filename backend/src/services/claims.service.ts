@@ -1,52 +1,54 @@
-import { readDB, writeDB } from '../utils/storage';
-import { v4 as uuidv4 } from 'uuid';
+import prisma from '../lib/prisma';
 
-export function listClaims() {
-  const db = readDB();
-  return db.claims;
+export async function listClaims() {
+  return prisma.claim.findMany({ include: { services: true, notes: true, files: true } });
 }
 
-export function getClaim(id: string) {
-  const db = readDB();
-  return db.claims.find((c) => c.id === id) || null;
+export async function getClaim(id: string) {
+  return prisma.claim.findUnique({ where: { id }, include: { services: true, notes: true, files: true } });
 }
 
-export function createClaim(payload: Partial<any>) {
-  const db = readDB();
-  const newClaim = {
-    id: uuidv4(),
-    title: payload.title || 'New claim',
-    status: 'draft',
-    total: payload.total || 0,
-    services: payload.services || [],
-    notes: payload.notes || [],
-    createdAt: new Date().toISOString(),
-  };
-  db.claims.push(newClaim);
-  writeDB(db);
-  return newClaim;
+export async function createClaim(payload: Partial<any>) {
+  const claim = await prisma.claim.create({
+    data: {
+      title: payload.title || 'New claim',
+      status: payload.status || 'draft',
+      total: payload.total ?? 0,
+    },
+  });
+
+  if (payload.services && Array.isArray(payload.services) && payload.services.length) {
+    for (const s of payload.services) {
+      await prisma.service.create({ data: { description: s.description || '', amount: s.amount || 0, claimId: claim.id } });
+    }
+  }
+
+  if (payload.notes && Array.isArray(payload.notes) && payload.notes.length) {
+    for (const n of payload.notes) {
+      await prisma.note.create({ data: { text: n.text || '', claimId: claim.id } });
+    }
+  }
+
+  return getClaim(claim.id);
 }
 
-export function updateClaim(id: string, patch: Partial<any>) {
-  const db = readDB();
-  const idx = db.claims.findIndex((c) => c.id === id);
-  if (idx === -1) return null;
-  db.claims[idx] = { ...db.claims[idx], ...patch };
-  writeDB(db);
-  return db.claims[idx];
+export async function updateClaim(id: string, patch: Partial<any>) {
+  try {
+    const updated = await prisma.claim.update({ where: { id }, data: patch });
+    return updated;
+  } catch (e) {
+    return null;
+  }
 }
 
-export function submitForPayment(id: string) {
-  const claim = getClaim(id);
+export async function submitForPayment(id: string) {
+  const claim = await getClaim(id);
   if (!claim) throw new Error('Claim not found');
-  claim.status = 'submitted';
-  updateClaim(id, { status: 'submitted' });
-  return claim;
+  await prisma.claim.update({ where: { id }, data: { status: 'submitted' } });
+  return getClaim(id);
 }
 
-export function addFileRecord(record: any) {
-  const db = readDB();
-  db.files.push(record);
-  writeDB(db);
-  return record;
+export async function addFileRecord(record: any) {
+  const created = await prisma.file.create({ data: { filename: record.filename, url: record.url, claimId: record.claimId } });
+  return created;
 }
