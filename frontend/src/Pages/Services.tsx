@@ -33,14 +33,6 @@ export default function Services() {
               <Tabs.Tab value="other">Other</Tabs.Tab>
             </Tabs.List>
           </Tabs>
-
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-6 py-2 bg-black text-white rounded-full font-medium text-sm hover:bg-gray-900 transition-colors"
-          >
-            Submit for payment
-          </motion.button>
         </div>
 
         {/* Tab Content */}

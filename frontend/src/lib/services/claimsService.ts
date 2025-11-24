@@ -15,7 +15,7 @@ export const claimsService = {
       payload.files.forEach((f: File) => form.append('files', f));
     }
     form.append('data', JSON.stringify(payload.data || {}));
-    const { data } = await api.post(`/claims/${id}/submit-payment`, form, {
+    const { data } = await api.post(`/claims/${id}/submit`, form, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
     return data;

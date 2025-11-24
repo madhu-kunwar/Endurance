@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Drawer, Box, Title, Text, Button, Group, Divider, Select, Checkbox } from '@mantine/core';
+import { Drawer, Box, Title, Text, Button, Select, Checkbox, Stack, Paper } from '@mantine/core';
 import FileUpload from '../FileUpload/FileUpload';
 import { claimsService } from '../../lib/services/claimsService';
 import { toast } from 'react-toastify';
@@ -33,40 +33,48 @@ const SubmitPaymentDrawer: React.FC<Props> = ({ opened, onClose, claimId }) => {
   return (
     <Drawer opened={opened} onClose={onClose} position="right" size="xl" padding="xl">
       <Box>
-        <Title order={3}>Submit for payment</Title>
-        <Text c="dimmed">You need to upload invoice, and confirm payment method</Text>
+        <Stack>
+          <Title order={3}>Submit for payment</Title>
+          <Text c="dimmed">You need to upload invoice, and confirm payment method</Text>
 
-        <Box mt="lg">
-          <Text fw={600}>Upload Invoice</Text>
-          <FileUpload files={files} onFiles={setFiles} />
-        </Box>
+          <Paper withBorder p="md">
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <Text fw={700}>$ {files.length ? (files.length * 100).toFixed(2) : '300.55'}</Text>
+              <Text c="dimmed">Invoice total</Text>
+            </div>
+          </Paper>
 
-        <Box mt="lg">
-          <Text fw={600}>Select Invoice from Files <Text component="span" c="dimmed" style={{ float: 'right' }}>See All</Text></Text>
-          <Group mt="sm">
-            {files.length > 0 ? files.map((f) => (
-              <Box key={f.name} style={{ border: '1px solid #e9ecef', padding: 10, borderRadius: 8 }}>{f.name}</Box>
-            )) : (
-              <Text c="dimmed">No invoices selected</Text>
-            )}
-          </Group>
-        </Box>
+          <div>
+            <Text size="sm" mb={8}>Upload Invoice</Text>
+            <FileUpload files={files} onFiles={(f) => setFiles(f)} />
+          </div>
 
-        <Box mt="lg">
-          <Text fw={600}>Payment method</Text>
-          <Select data={[{ value: 'wire', label: 'Wire Transfer' }, { value: 'card', label: 'Credit Card' }]} value={method} onChange={(v) => setMethod(v || 'wire')} mt="sm" />
-        </Box>
+          <div>
+            <Text size="sm" mb={8}>Select Invoice from Files</Text>
+            {/* placeholder - in a full app we'd list uploaded files */}
+            <div style={{ display: 'flex', gap: 8 }}>
+              {files.slice(0, 3).map((f, i) => (
+                <Paper key={i} withBorder p="sm" style={{ minWidth: 120 }}>{f.name}</Paper>
+              ))}
+            </div>
+          </div>
 
-        <Divider my="lg" />
+          <div>
+            <Text size="sm" mb={8}>Payment method</Text>
+            <Select
+              data={[{ value: 'wire', label: 'Wire Transfer' }, { value: 'card', label: 'Credit Card' }]}
+              value={method}
+              onChange={(v) => setMethod(v || 'wire')}
+            />
+          </div>
 
-        <Box>
-          <Checkbox label="All related invoices are provided" defaultChecked />
-        </Box>
+          <Checkbox label="All related invoices are provided" />
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 16 }}>
-          <Button variant="default" onClick={onClose}>Cancel</Button>
-          <Button color="dark" onClick={submit} loading={submitting}>Submit for payment</Button>
-        </div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <Button variant="outline" onClick={onClose}>Cancel</Button>
+            <Button color="dark" onClick={submit} loading={submitting}>Submit for payment</Button>
+          </div>
+        </Stack>
       </Box>
       <SuccessDrawer opened={successOpened} onClose={() => { setSuccessOpened(false); onClose(); }} />
     </Drawer>

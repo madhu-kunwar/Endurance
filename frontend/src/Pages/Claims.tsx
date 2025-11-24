@@ -17,7 +17,6 @@ const Claims = () => {
         <Box mt="xl">
           <ClaimTab />
           <Service />
-          <Totals />
         </Box>
       </Container>
       <SubmitPaymentDrawer opened={opened} onClose={() => setOpened(false)} claimId="2467802" />
