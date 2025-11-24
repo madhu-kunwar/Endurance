@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "id": "957a17cc-fa68-4c85-a7de-b075646088d0",
+      "email": "admin@example.com",
+      "passwordHash": "$2a$10$U01h7DHEJkvvn2XEODgyjuxm83yfwd38cMqn3l9W2YDi9ITnh0tzi",
+      "name": "Admin"
+    }
+  ],
+  "claims": [],
+  "files": []
+}
