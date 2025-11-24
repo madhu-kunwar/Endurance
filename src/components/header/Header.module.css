@@ -1,0 +1,20 @@
+.header {
+  height: 64px;
+  border-bottom: 1px solid #e9ecef;
+  background-color: white;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.navLink {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.navLink:hover {
+  opacity: 0.8;
+}
