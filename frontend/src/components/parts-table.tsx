@@ -15,7 +15,16 @@ export default function PartsTable({ parts }: PartsTableProps) {
       transition={{ delay: 0.1 }}
       className="overflow-x-auto"
     >
-      <table className="w-full text-sm">
+      <table className="w-full text-sm table-fixed">
+        <colgroup>
+          <col style={{ width: '15%' }} />
+          <col style={{ width: '30%' }} />
+          <col style={{ width: '7%' }} />
+          <col style={{ width: '8%' }} />
+          <col style={{ width: '8%' }} />
+          <col style={{ width: '16%' }} />
+          <col style={{ width: '16%' }} />
+        </colgroup>
         <thead>
           <tr className="border-b border-gray-300">
             <th className="text-left py-2 px-3 font-semibold text-gray-700">PART NUMBER</th>
@@ -36,8 +45,8 @@ export default function PartsTable({ parts }: PartsTableProps) {
               transition={{ delay: index * 0.05 }}
               className="border-b border-gray-100 hover:bg-gray-100 transition-colors"
             >
-              <td className="py-3 px-3 text-gray-900">{part.partNumber}</td>
-              <td className="py-3 px-3 text-gray-900">{part.partName}</td>
+              <td className="py-3 px-3 text-gray-900 truncate">{part.partNumber}</td>
+              <td className="py-3 px-3 text-gray-900 truncate">{part.partName}</td>
               <td className="py-3 px-3 text-gray-900">{part.qty}</td>
               <td className="py-3 px-3 text-gray-900">{part.wtyMo}</td>
               <td className="py-3 px-3 text-gray-900">{part.wtyMiles}</td>

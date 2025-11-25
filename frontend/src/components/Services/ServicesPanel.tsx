@@ -20,8 +20,18 @@ const ServicesPanel = () => {
         </Box>
 
         <Text size="xs" c="dimmed" mb="6">PARTS</Text>
-        <Table striped highlightOnHover>
-          <thead>
+        <div className="overflow-x-auto">
+          <Table striped highlightOnHover className="min-w-[720px] table-fixed">
+            <colgroup>
+              <col style={{ width: '15%' }} />
+              <col style={{ width: '35%' }} />
+              <col style={{ width: '7%' }} />
+              <col style={{ width: '8%' }} />
+              <col style={{ width: '8%' }} />
+              <col style={{ width: '15%' }} />
+              <col style={{ width: '12%' }} />
+            </colgroup>
+            <thead>
             <tr>
               <th>Part Number</th>
               <th>Part Name</th>
@@ -52,11 +62,21 @@ const ServicesPanel = () => {
               <td>$4.50</td>
             </tr>
           </tbody>
-        </Table>
+          </Table>
+        </div>
 
         <Text size="xs" c="dimmed" mt="md">LABOR</Text>
-        <Table>
-          <thead>
+        <div className="overflow-x-auto">
+          <Table className="min-w-[720px] table-fixed">
+            <colgroup>
+              <col style={{ width: '40%' }} />
+              <col style={{ width: '10%' }} />
+              <col style={{ width: '10%' }} />
+              <col style={{ width: '15%' }} />
+              <col style={{ width: '13%' }} />
+              <col style={{ width: '12%' }} />
+            </colgroup>
+            <thead>
             <tr>
               <th>Labor Description</th>
               <th>Menu</th>
@@ -84,7 +104,8 @@ const ServicesPanel = () => {
               <td>$30.00</td>
             </tr>
           </tbody>
-        </Table>
+          </Table>
+        </div>
       </Card>
     </Box>
   );
