@@ -33,33 +33,33 @@ const ServicesPanel = () => {
             </colgroup>
             <thead>
             <tr>
-              <th>Part Number</th>
-              <th>Part Name</th>
-              <th>Qty</th>
-              <th>Wty Mo.</th>
-              <th>Wty Miles</th>
-              <th>Cost Per</th>
-              <th>Tax Per</th>
+              <th className="text-center">Part Number</th>
+              <th className="text-center">Part Name</th>
+              <th className="text-center">Qty</th>
+              <th className="text-center">Wty Mo.</th>
+              <th className="text-center">Wty Miles</th>
+              <th className="text-center">Cost Per</th>
+              <th className="text-center">Tax Per</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>12345678AA</td>
-              <td>Radiator</td>
-              <td>1</td>
-              <td>24</td>
-              <td>50,000</td>
-              <td>$500.00</td>
-              <td>$75.00</td>
+              <td className="text-center">12345678AA</td>
+              <td className="text-center">Radiator</td>
+              <td className="text-center">1</td>
+              <td className="text-center">24</td>
+              <td className="text-center">50,000</td>
+              <td className="text-center">$500.00</td>
+              <td className="text-center">$75.00</td>
             </tr>
             <tr>
-              <td>87654321BB</td>
-              <td>Coolant</td>
-              <td>3</td>
-              <td>12</td>
-              <td>30,000</td>
-              <td>$30.00</td>
-              <td>$4.50</td>
+              <td className="text-center">87654321BB</td>
+              <td className="text-center">Coolant</td>
+              <td className="text-center">3</td>
+              <td className="text-center">12</td>
+              <td className="text-center">30,000</td>
+              <td className="text-center">$30.00</td>
+              <td className="text-center">$4.50</td>
             </tr>
           </tbody>
           </Table>
@@ -78,30 +78,30 @@ const ServicesPanel = () => {
             </colgroup>
             <thead>
             <tr>
-              <th>Labor Description</th>
-              <th>Menu</th>
-              <th>Hours</th>
-              <th>Rate</th>
-              <th>Tax (%)</th>
-              <th>Tax Per</th>
+              <th className="text-center">Labor Description</th>
+              <th className="text-center">Menu</th>
+              <th className="text-center">Hours</th>
+              <th className="text-center">Rate</th>
+              <th className="text-center">Tax (%)</th>
+              <th className="text-center">Tax Per</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Senior Engineer's Labor</td>
-              <td>✔</td>
-              <td>4</td>
-              <td>$60.00</td>
-              <td>15%</td>
-              <td>$45.00</td>
+              <td className="text-center">Senior Engineer's Labor</td>
+              <td className="text-center">✔</td>
+              <td className="text-center">4</td>
+              <td className="text-center">$60.00</td>
+              <td className="text-center">15%</td>
+              <td className="text-center">$45.00</td>
             </tr>
             <tr>
-              <td>Engineer's Labor</td>
-              <td>✔</td>
-              <td>5</td>
-              <td>$50.00</td>
-              <td>15%</td>
-              <td>$30.00</td>
+              <td className="text-center">Engineer's Labor</td>
+              <td className="text-center">✔</td>
+              <td className="text-center">5</td>
+              <td className="text-center">$50.00</td>
+              <td className="text-center">15%</td>
+              <td className="text-center">$30.00</td>
             </tr>
           </tbody>
           </Table>

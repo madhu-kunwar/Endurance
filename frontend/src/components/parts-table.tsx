@@ -27,13 +27,13 @@ export default function PartsTable({ parts }: PartsTableProps) {
         </colgroup>
         <thead>
           <tr className="border-b border-gray-300">
-            <th className="text-left py-2 px-3 font-semibold text-gray-700">PART NUMBER</th>
-            <th className="text-left py-2 px-3 font-semibold text-gray-700">PART NAME</th>
-            <th className="text-left py-2 px-3 font-semibold text-gray-700">QTY</th>
-            <th className="text-left py-2 px-3 font-semibold text-gray-700">WTY MO.</th>
-            <th className="text-left py-2 px-3 font-semibold text-gray-700">WTY MILES</th>
-            <th className="text-left py-2 px-3 font-semibold text-gray-700">COST PER</th>
-            <th className="text-left py-2 px-3 font-semibold text-gray-700">TAX PER</th>
+            <th className="text-center py-2 px-3 font-semibold text-gray-700">PART NUMBER</th>
+            <th className="text-center py-2 px-3 font-semibold text-gray-700">PART NAME</th>
+            <th className="text-center py-2 px-3 font-semibold text-gray-700">QTY</th>
+            <th className="text-center py-2 px-3 font-semibold text-gray-700">WTY MO.</th>
+            <th className="text-center py-2 px-3 font-semibold text-gray-700">WTY MILES</th>
+            <th className="text-center py-2 px-3 font-semibold text-gray-700">COST PER</th>
+            <th className="text-center py-2 px-3 font-semibold text-gray-700">TAX PER</th>
           </tr>
         </thead>
         <tbody>
@@ -45,13 +45,13 @@ export default function PartsTable({ parts }: PartsTableProps) {
               transition={{ delay: index * 0.05 }}
               className="border-b border-gray-100 hover:bg-gray-100 transition-colors"
             >
-              <td className="py-3 px-3 text-gray-900 truncate">{part.partNumber}</td>
-              <td className="py-3 px-3 text-gray-900 truncate">{part.partName}</td>
-              <td className="py-3 px-3 text-gray-900">{part.qty}</td>
-              <td className="py-3 px-3 text-gray-900">{part.wtyMo}</td>
-              <td className="py-3 px-3 text-gray-900">{part.wtyMiles}</td>
-              <td className="py-3 px-3 text-gray-900">${part.costPer.toFixed(2)}</td>
-              <td className="py-3 px-3 text-gray-900">${part.taxPer.toFixed(2)}</td>
+              <td className="py-3 px-3 text-gray-900 truncate text-center">{part.partNumber}</td>
+              <td className="py-3 px-3 text-gray-900 truncate text-center">{part.partName}</td>
+              <td className="py-3 px-3 text-gray-900 text-center">{part.qty}</td>
+              <td className="py-3 px-3 text-gray-900 text-center">{part.wtyMo}</td>
+              <td className="py-3 px-3 text-gray-900 text-center">{part.wtyMiles}</td>
+              <td className="py-3 px-3 text-gray-900 text-center">${part.costPer.toFixed(2)}</td>
+              <td className="py-3 px-3 text-gray-900 text-center">${part.taxPer.toFixed(2)}</td>
             </motion.tr>
           ))}
         </tbody>

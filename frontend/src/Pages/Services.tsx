@@ -7,6 +7,7 @@ import { ServiceProvider } from "../context/service-context"
 import ServicesTab from "../components/tabs/service-tab"
 import SubletTab from "../components/tabs/sublet-tab"
 import TotalsTab from "../components/tabs/total-tab"
+import Totals from "./Totals"
 
 export default function Services() {
   const [activeTab, setActiveTab] = useState<string | null>("services")
@@ -24,7 +25,7 @@ export default function Services() {
               <SubletTab />
             </Tabs.Panel>
             <Tabs.Panel value="totals">
-              <TotalsTab />
+              <Totals />
             </Tabs.Panel>
             <Tabs.Panel value="actions">
               <div className="text-center py-12">

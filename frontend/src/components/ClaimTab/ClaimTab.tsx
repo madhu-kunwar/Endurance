@@ -6,6 +6,7 @@ import FilesCard from '../Files/FilesCard';
 import ServicesPanel from '../Services/ServicesPanel';
 import TotalsPanel from '../Totals/TotalsPanel';
 import OtherDetails from '../../Pages/OtherDetails';
+import Totals from '../../Pages/Totals';
 
 const sections = [
   { id: 'actions', label: 'Actions' },
@@ -106,22 +107,18 @@ const ClaimTab: React.FC = () => {
       </Box>
 
       <Box id="sublets-section" mt="xl">
-        <Text fw={700} mb="sm">Sublets</Text>
         <Paper withBorder p="lg">No sublets yet</Paper>
       </Box>
 
       <Box id="services-section" mt="xl">
-        <Text fw={700} mb="sm">Services</Text>
         <ServicesPanel />
       </Box>
 
       <Box id="totals-section" mt="xl">
-        <Text fw={700} mb="sm">Totals</Text>
-        <TotalsPanel />
+        <Totals />
       </Box>
 
       <Box id="other-section" mt="xl">
-        <Text fw={700} mb="sm">Other</Text>
         <OtherDetails />
       </Box>
     </Box>
