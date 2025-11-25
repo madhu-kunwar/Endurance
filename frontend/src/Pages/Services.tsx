@@ -13,27 +13,6 @@ export default function Services() {
 
   return (
     <ServiceProvider>
-      <div className="min-h-screen bg-white">
-        {/* Header with Submit Button */}
-        <div className="flex items-center justify-between px-8 py-6 border-b border-gray-200">
-          <Tabs
-            value={activeTab}
-            onChange={setActiveTab}
-            variant="unstyled"
-            classNames={{
-              tabsList: "flex gap-12 border-b border-gray-200",
-              tab: "px-0 py-3 text-gray-600 font-normal border-b-2 border-transparent data-[active=true]:text-black data-[active=true]:border-black transition-colors",
-            }}
-          >
-            <Tabs.List>
-              <Tabs.Tab value="actions">Actions</Tabs.Tab>
-              <Tabs.Tab value="sublets">Sublets</Tabs.Tab>
-              <Tabs.Tab value="services">Services</Tabs.Tab>
-              <Tabs.Tab value="totals">Totals</Tabs.Tab>
-              <Tabs.Tab value="other">Other</Tabs.Tab>
-            </Tabs.List>
-          </Tabs>
-        </div>
 
         {/* Tab Content */}
         <div className="p-8">
@@ -59,7 +38,6 @@ export default function Services() {
             </Tabs.Panel>
           </Tabs>
         </div>
-      </div>
     </ServiceProvider>
   )
 }
